@@ -1,0 +1,274 @@
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        background-color: rgb(255, 255, 255) ;
+        padding: 20px ;
+        text-align: center;
+    }
+   
+.flex {
+    display: flex;
+}
+
+.yatay-hiza{
+    justify-content: center;
+}
+
+.flextable {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
+    height: 80px;
+    font-weight: 600;
+    border: 1px solid purple;
+    align-items: center;
+}
+.column {
+    flex-direction: column;
+}
+.row {
+flex-direction: row;
+}
+.flex-item{
+    color: rgb(165, 42, 106);
+    margin: 20px 0;
+    height: 300px;
+    font-weight: bolder
+}
+
+.flexitem2{
+    color: rgb(165, 42, 106);
+    margin: 20px 0;
+    height: 50px;
+    font-weight: bolder
+}
+
+   .funnel-sans {
+  font-family: "Funnel Sans", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 600;
+  font-style: normal;
+}
+
+.header{
+display: flex;
+position: fixed;
+flex-direction: column;
+justify-content: first baseline;
+height: 200px;
+}
+
+.alt-baslik {
+    align-self: flex-start; 
+}
+
+.page-wrapper {
+    padding-top: 50px;
+    padding-bottom: 100px;
+}
+    .menu-container {
+        color: blueviolet;
+        background-color: rgba(250, 45, 199, 0.437);
+        padding: 2%;
+    }
+    .menu{
+        width: 900px;
+        display: flex;
+        justify-content: space-around;
+    }
+    .links{
+        display: flex;
+        flex-direction: row;
+        gap: 20px;
+    }
+
+.footer {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background: #333;
+  color: white;
+  padding: 20px;
+  text-align: center;
+}
+
+ .h:hover{
+    border: dashed red 1px;
+ }
+
+.flex-item:hover {
+  transform: scale(1.1); 
+  font-size: larger;
+}
+
+.flex-item img {
+  width: 100%;
+  height: auto;
+  transition: transform 0.3s ease-in-out;
+}
+
+.flex-item img:hover {
+  transform: scale(1.1);
+}
+
+a{
+   color: rgb(0, 0, 0); 
+   display: flexbox;
+}
+
+
+
+.image-wrapper {
+    position: relative; 
+    overflow: hidden; /* Metin dışarıdayken gizlenir */
+    display: inline-block;
+}
+
+
+/* HOVER Etkisi */
+.image-wrapper:hover .hover-text {
+    /* Metni görünür yap ve yukarı kaydır */
+    opacity: 1;
+    transform: translateY(0);
+    bottom: 0; /* Görselin en altına gelir */
+}
+
+/* Mevcut .image-wrapper ayarınız doğru, sadece ek bir ayar yapalım */
+.image-wrapper {
+    position: relative; 
+    overflow: hidden; 
+    display: inline-block;
+    /* transition: transform 0.3s ease; -- Gerekli değil ama faydalı olabilir */
+}
+
+/* YENİ .hover-text KODU */
+.hover-text {
+    /* Konumlandırma: Kapsayıcının TAMAMINI kapla */
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%; /* Tam genişlik */
+    height: 100%; /* Tam yükseklik */
+    
+    /* Metin hizalama ve dikey/yatay ortalama */
+    text-align: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    
+    /* Başlangıç ayarları */
+    background-color: transparent; /* Başlangıçta şeffaf olmalı */
+    opacity: 0; /* Başlangıçta görünmez */
+    color: white; /* Hover'da görünen metin rengi */
+    font-size: larger;
+    font-weight: bolder;
+    
+    /* Yumuşak geçiş */
+    transition: all 0.4s ease-in-out; 
+}
+
+/* YENİ HOVER Etkisi */
+.image-wrapper:hover .hover-text {
+    /* Hover olduğunda, arka plan rengini ve şeffaflığı değiştir */
+    background-color: rgba(165, 42, 106, 0.75); /* Koyu pembenin yarı saydam tonu (mevcut renginizden esinlendim) */
+    opacity: 1; /* Görünür yap */
+    /* Transform kullanmaya gerek yok çünkü zaten tüm alanı kaplıyor */
+}
+/* 1. Checkbox'ı Görünmez Yapıyoruz */
+#menu-check {
+    display: none;
+}
+
+/* 2. Menü Düğmesi (Label) Stili ve Konumlandırma */
+.menu-toggle-label {
+    position: fixed; /* Ekranın sağ üstüne sabitle */
+    top: 30px;
+    right: 30px;
+    font-size: 30px;
+    cursor: pointer;
+    z-index: 20; /* Her zaman en üstte kalmasını sağla */
+    color: rgb(165, 42, 106);
+    padding: 10px;
+}
+
+/* 3. Açılabilir Yan Menü (Sidebar) Stili */
+#sidebar-menu {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 250px; /* Menü genişliği */
+    height: 100%;
+    background-color: rgba(165, 42, 106, 0.95);
+    box-shadow: -2px 0 5px rgba(0, 0, 0, 0.5);
+    z-index: 15;
+    padding-top: 80px;
+
+    /* Başlangıçta ekran dışına gizle */
+    transform: translateX(100%); 
+    transition: transform 0.4s ease-in-out; /* Yumuşak geçiş */
+}
+
+/* 4. MEKANİK: Checkbox Tıklandığında (Açıldığında) Menüyü Göster */
+/* ~ (Tilde) sembolü, aynı seviyedeki kardeş (sibling) öğeyi seçer */
+#menu-check:checked ~ #sidebar-menu {
+    transform: translateX(0); /* Menüyü görünür alana getir */
+}
+
+/* 5. Menü Linklerinin Stili (styles.css içinde) */
+#sidebar-menu ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+#sidebar-menu li a {
+    display: block;
+    padding: 15px 20px;
+    
+    /* ÖNEMLİ GÜNCELLEMELER: */
+    text-decoration: none !important; /* Alt çizgiyi kesin olarak kaldırır */
+    color: white !important; /* Rengi kesin olarak beyaza ayarlar */
+    
+    font-size: 1.2em;
+    transition: background-color 0.3s;
+}
+
+#sidebar-menu li a:hover {
+    background-color: rgba(255, 255, 255, 0.2); /* Hover rengi */
+}
+
+/* YENİ KURAL: MENÜ KAPATMA KATMANI (OVERLAY) */
+.menu-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    
+    /* Başlangıçta Görünmez Ayarlar */
+    opacity: 0;
+    background: rgba(0, 0, 0, 0); /* Görünmez arka plan */
+    pointer-events: none; /* Tıklama olaylarını yok say (menü kapalıyken alttaki öğelere tıklanabilsin) */
+    
+    /* Z-Index: Menünün hemen altında olmalı (Menu: 15) */
+    z-index: 14; 
+    transition: opacity 0.4s ease-in-out;
+}
+
+/* KURAL: Checkbox Tıklandığında (Menü Açıldığında) Overlay'i Aktif Et */
+#menu-check:checked ~ .menu-overlay {
+    /* Overlay'i görünür yap */
+    opacity: 1; 
+    
+    /* Overlay'i tıklanabilir yap */
+    pointer-events: auto; 
+    
+    /* İsteğe bağlı: Menü açıldığında arka planı biraz karartmak isterseniz */
+    /* background: rgba(0, 0, 0, 0.4); */ 
+}
